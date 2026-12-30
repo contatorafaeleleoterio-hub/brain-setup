@@ -71,6 +71,12 @@ Ao relatar o teste, indique versão, agente, último campo e divergências obser
 
 Execute `node scripts/test.mjs` com Node 18+ para validar o controlador em pasta temporária. O agente conduz a conversa. O script mantém os arquivos e confere a revisão. O teste automatizado não avalia as respostas do modelo.
 
+Ao alterar o protocolo ou o controlador:
+
+1. Escolha a próxima versão e atualize o título do `SKILL.md`, a versão apresentada neste README e os dois comandos de instalação.
+2. Rode `node scripts/test.mjs`. Com os testes passando, faça o commit e crie nele uma nova tag com `git tag -a vX.Y.Z -m "Brain Setup vX.Y.Z"`, usando a versão escolhida. Preserve as tags anteriores.
+3. Publique o commit e a tag juntos com `git push --atomic origin main vX.Y.Z`. No computador em que mantém o Brain Setup, execute o comando de instalação atualizado e confira se a Skill, os blocos e o controlador instalados correspondem à nova tag.
+
 Os cinco campos e as regras iniciais de memória adaptam [o briefing](https://www.youtube.com/watch?v=UWYktifEeEc&t=668s) e [as orientações de memória](https://www.youtube.com/watch?v=UWYktifEeEc&t=1054s) de Greg Isenberg. O controle de estado, as verificações e a divisão em blocos são implementações deste projeto.
 
 ## Licença
