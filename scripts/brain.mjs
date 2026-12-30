@@ -26,7 +26,7 @@ const file=k=>path.join(k==='AGENTS.md'?dir:brain,k)
 const stat=p=>fs.lstatSync(p,{throwIfNoEntry:false})
 if(!stat(brain)&&op==='init')fs.mkdirSync(brain)
 check(stat(brain)?.isDirectory(),'Pasta brain ausente ou vínculo simbólico.')
-const read=k=>fs.readFileSync(file(k),'utf8')
+const read=k=>fs.readFileSync(file(k),'utf8').replace(/\r\n/g,'\n')
 const created=[]
 for(const k of Object.keys(templates)){
  const s=stat(file(k))
@@ -38,7 +38,13 @@ if(stat(file('progress.md'))){
  check(old===prog||/^# Progresso · Brain Setup 0[.]1\n\nBloco: 01\nEstado: (entrevista|revisão|aprovado|pausado)\nPróximo: [^\n]+\nRevisão: [a-f0-9]{64}\nAtualização: [^\n]+\n$/.test(old),'Progresso personalizado. Concilie antes de continuar.')
 }
 const lock=path.join(brain,'.brain-setup.lock')
-if(op!=='status')fs.mkdirSync(lock)
+const input=op==='answer'?fs.readFileSync(0,'utf8'):''
+if(op!=='status'){
+ const old=stat(lock)
+ if(old&&Date.now()-old.mtimeMs>60000)fs.rmdirSync(lock)
+ check(!stat(lock),'Outra sessão está gravando. Tente de novo em 1 minuto.')
+ fs.mkdirSync(lock)
+}
 try{
 function write(k,v){
  const tmp=path.join(brain,'.'+randomUUID())
@@ -49,31 +55,34 @@ function write(k,v){
 if(op==='init')for(const [k,v] of Object.entries(templates)){
  if(!stat(file(k))){fs.writeFileSync(file(k),v,{flag:'wx',mode:0o600});created.push(k)}
 }
+if(op==='init'&&!stat(path.join(dir,'CLAUDE.md'))){fs.writeFileSync(path.join(dir,'CLAUDE.md'),'@AGENTS.md\n',{flag:'wx',mode:0o600});created.push('CLAUDE.md')}
 let b=read('briefing.md'), p=read('progress.md')
-const parse=()=>[...b.matchAll(/^## (\d)\. (.+)\n\n([^\n]+)$/gm)]
-let parts=parse()
-check(parts.length===5&&parts.every((m,i)=>m[1]==i+1&&m[2]===fields[i]),'Estrutura do briefing alterada. Revise antes de continuar.')
+const title=i=>'\n## '+(i+1)+'. '+fields[i]+'\n'
+const at=fields.map((f,i)=>b.indexOf(title(i)))
+check(at.every((x,i)=>x>=0&&(!i||x>at[i-1])),'Estrutura do briefing alterada. Revise antes de continuar.')
+const parts=fields.map((f,i)=>b.slice(at[i]+title(i).length,at[i+1]).trim()||'[Pendente]')
 const version=()=>createHash('sha256').update(b).digest('hex')
 let done=p.includes('Estado: aprovado\n')&&p.includes('Revisão: '+version()+'\n')
 let paused=p.includes('Estado: pausado\n')
 if(op==='pause'&&!done)paused=true
 if(op==='resume')paused=false
+const secret=/ghp_\w{20}|github_pat_|\bsk-[\w-]{20}|AKIA[0-9A-Z]{16}|PRIVATE KEY-----|(senha|password|token|api[ _-]?key)\s*[:=]\s*\S{6}/i
 const now=new Date().toISOString()
 if(op==='answer'){
  check(!paused&&/^[1-5]$/.test(arg),'Retome ou confira o campo.')
- const value=fs.readFileSync(0,'utf8').replace(/\s+/g,' ').trim()
+ const value=input.replace(/\s+/g,' ').trim().replace(/^#+\s*/,'')
  check(value&&value!=='[Pendente]','Resposta vazia')
- const m=parts[arg-1]
- if(m[3]!==value){
-  if(m[3]!=='[Pendente]')fs.appendFileSync(file('decisions.md'),'\n- '+now+' · Revisão de '+m[2]+'. Valor anterior: '+m[3]+'\n')
-  const i=m.index+m[0].length-m[3].length
-  b=b.slice(0,i)+value+b.slice(i+m[3].length)
+ check(!secret.test(value),'Parece conter senha ou chave. Reescreva sem o segredo.')
+ const old=parts[arg-1]
+ if(old!==value){
+  if(old!=='[Pendente]')fs.appendFileSync(file('decisions.md'),'\n- '+now+' · Revisão de '+fields[arg-1]+'. Valor anterior: '+old.replace(/\s+/g,' ')+'\n')
+  parts[arg-1]=value
+  b=b.slice(0,at[0])+parts.map((t,i)=>title(i)+'\n'+t+'\n').join('')
   write('briefing.md',b)
-  parts=parse()
   done=false
  }
 }
-const next=parts.find(m=>m[3]==='[Pendente]')?.[1]
+const next=parts.indexOf('[Pendente]')+1
 if(op==='approve'){
  check(!paused&&!next&&arg===version(),'Aprovação recusada. Confira pendências e revisão.')
  if(!done)fs.appendFileSync(file('decisions.md'),'\n- '+now+' · Briefing aprovado pelo responsável. Revisão '+version()+'\n')
@@ -83,5 +92,5 @@ const state=done?'aprovado':paused?'pausado':next?'entrevista':'revisão'
 const step=done?'Encerrado. Aguardar bloco 02.':next?'Campo '+next+' · '+fields[next-1]:'Confirmar briefing'
 const summary=prog+'\nBloco: 01\nEstado: '+state+'\nPróximo: '+step+'\nRevisão: '+version()+'\n'
 if(op!=='status'&&!p.startsWith(summary))write('progress.md',summary+'Atualização: '+now+'\n')
-console.log(JSON.stringify({dir,created,state,step,revision:version()}))
+console.log(JSON.stringify({dir,created,state,step,revision:version(),saved:op==='answer'?parts[arg-1]:undefined}))
 }finally{if(op!=='status')fs.rmdirSync(lock)}

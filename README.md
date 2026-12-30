@@ -1,16 +1,16 @@
 # Brain Setup
 
-Crie ou retome o segundo cérebro de um projeto com uma entrevista guiada. A versão **0.1.1** prepara oito documentos, registra as cinco respostas do briefing e para após sua aprovação.
+Crie ou retome o segundo cérebro de um projeto com uma entrevista guiada. A versão **0.1.2** prepara nove documentos, registra as cinco respostas do briefing e para após sua aprovação.
 
 ## Instale uma vez
 
 No terminal, execute o comando abaixo e selecione os agentes que usa.
 
 ```sh
-npx skills add contatorafaeleleoterio-hub/brain-setup -g
+npx skills@1.13.1 add contatorafaeleleoterio-hub/brain-setup@v0.1.2 -g
 ```
 
-Use Git e Node.js com npm e npx. A versão testada do instalador, skills 1.13.1, requer Node.js 22.20.0 ou superior. O parâmetro `-g` instala para seu usuário. Para instalar somente no projeto, use `-p` no lugar de `-g`. Se o Windows impedir a criação de links, acrescente `--copy`.
+Use Git e Node.js com npm e npx. O instalador, skills 1.13.1, requer Node.js 22.20.0 ou superior. O comando fixa a versão do instalador e a do Brain Setup, para que você receba exatamente o que foi publicado. O parâmetro `-g` instala para seu usuário. Para instalar somente no projeto, use `-p` no lugar de `-g`. Se o Windows impedir a criação de links, acrescente `--copy`.
 
 A instalação usa a [CLI aberta da Vercel](https://github.com/vercel-labs/skills). Não exige conta na Vercel, hospedagem ou chave de API da Vercel. O agente escolhido precisa ter acesso à pasta do projeto. Se a origem for privada, o Git precisa estar autenticado com acesso de leitura. Revise scripts antes de instalar. Para desativar a telemetria do instalador nessa execução, acrescente `--no-telemetry`.
 
@@ -28,7 +28,7 @@ A instalação baixa a Skill. A entrevista começa quando você a chama no agent
 
 ## O que esperar
 
-1. O bloco 00 identifica a pasta e preserva instruções existentes. Em uma pasta vazia, cria `AGENTS.md` e sete arquivos em `brain/` para briefing, perfil, voz, fatos, decisões, entrada e progresso.
+1. O bloco 00 identifica a pasta e preserva instruções existentes. Em uma pasta vazia, cria `AGENTS.md`, `CLAUDE.md` e sete arquivos em `brain/` para briefing, perfil, voz, fatos, decisões, entrada e progresso.
 2. O bloco 01 pergunta sobre objetivo, contexto, entrega, restrições e verificação. Responda uma pergunta por vez. Revise o resumo antes de aprovar.
 3. A sessão termina no bloco 01. A entrevista de memória do bloco 02 ainda está em desenvolvimento.
 
@@ -39,14 +39,10 @@ As respostas ficam no projeto. Se você versiona a pasta, revise os arquivos ant
 Confira se a Skill aparece na lista de instalações globais.
 
 ```sh
-npx skills list -g
+npx skills@1.13.1 list -g
 ```
 
-Quando houver uma nova versão, atualize a instalação global e reabra seu agente.
-
-```sh
-npx skills update brain-setup -g
-```
+Para atualizar, rode de novo o comando de instalação com o número da nova versão e reabra seu agente.
 
 ## Teste de retomada
 
@@ -59,3 +55,7 @@ Ao relatar o teste, indique versão, agente, último campo e divergências obser
 Execute `node scripts/test.mjs` com Node 18+ para validar o controlador em pasta temporária. O agente conduz a conversa. O script mantém os arquivos e confere a revisão. O teste automatizado não avalia as respostas do modelo.
 
 Os cinco campos e as regras iniciais de memória adaptam [o briefing](https://www.youtube.com/watch?v=UWYktifEeEc&t=668s) e [as orientações de memória](https://www.youtube.com/watch?v=UWYktifEeEc&t=1054s) de Greg Isenberg. O controle de estado, as verificações e a divisão em blocos são implementações deste projeto.
+
+## Licença
+
+MIT. Consulte [LICENSE](LICENSE).
