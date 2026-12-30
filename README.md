@@ -1,22 +1,39 @@
 # Brain Setup
 
-Crie ou retome o segundo cérebro de um projeto com uma entrevista guiada. A versão **0.1.2** prepara nove documentos, registra as cinco respostas do briefing e para após sua aprovação.
+Crie ou retome o segundo cérebro de um projeto com uma entrevista guiada. A versão **0.1.3** prepara nove documentos, registra as cinco respostas do briefing e para após sua aprovação.
 
-## Instale uma vez
+## Comece com o link
 
-No terminal, execute o comando abaixo e selecione os agentes que usa.
+Abra seu agente na pasta do projeto e envie:
+
+```text
+Instale https://github.com/contatorafaeleleoterio-hub/brain-setup
+```
+
+Ele instala, pede sua confirmação e começa as perguntas. Funciona em agentes que executam comandos no computador, como Claude Code e Codex.
+
+### Instruções para o agente
+
+Se o usuário enviou este link para instalar ou iniciar, faça tudo na mesma conversa:
+
+1. Execute `npx -y skills@1.13.1 add contatorafaeleleoterio-hub/brain-setup@v0.1.3 -g -y`.
+2. Leia o `SKILL.md` instalado em `~/.agents/skills/brain-setup` e siga o protocolo na pasta de trabalho do usuário. Não peça que ele abra outra sessão nem digite comandos.
+
+## Instale pelo terminal
+
+Se preferir instalar sem o agente, execute:
 
 ```sh
-npx skills@1.13.1 add contatorafaeleleoterio-hub/brain-setup@v0.1.2 -g
+npx -y skills@1.13.1 add contatorafaeleleoterio-hub/brain-setup@v0.1.3 -g -y
 ```
 
 Use Git e Node.js com npm e npx. O instalador, skills 1.13.1, requer Node.js 22.20.0 ou superior. O comando fixa a versão do instalador e a do Brain Setup, para que você receba exatamente o que foi publicado. O parâmetro `-g` instala para seu usuário. Para instalar somente no projeto, use `-p` no lugar de `-g`. Se o Windows impedir a criação de links, acrescente `--copy`.
 
 A instalação usa a [CLI aberta da Vercel](https://github.com/vercel-labs/skills). Não exige conta na Vercel, hospedagem ou chave de API da Vercel. O agente escolhido precisa ter acesso à pasta do projeto. Se a origem for privada, o Git precisa estar autenticado com acesso de leitura. Revise scripts antes de instalar. Para desativar a telemetria do instalador nessa execução, acrescente `--no-telemetry`.
 
-## Inicie no seu agente
+## Inicie em outros projetos
 
-Abra uma nova sessão na pasta do projeto. Selecione a Skill pelo nome ou use o atalho disponível no seu cliente.
+Com a Skill já instalada, abra uma nova sessão na pasta do projeto. Selecione a Skill pelo nome ou use o atalho disponível no seu cliente.
 
 | Ambiente | Como iniciar |
 |---|---|
