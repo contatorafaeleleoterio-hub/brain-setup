@@ -1,23 +1,56 @@
 # Brain Setup
 
-Protocolo modular, interativo e agnóstico de ferramentas de IA para construção, configuração e manutenção de um segundo cérebro por projeto, com orquestração de agentes, memória persistente, entrevistas guiadas e evolução incremental.
+Crie ou retome o segundo cérebro de um projeto com uma entrevista guiada. A versão **0.1.1** prepara oito documentos, registra as cinco respostas do briefing e para após sua aprovação.
 
-**Status:** Em desenvolvimento · v0.1.0
+## Instale uma vez
 
-Skill para agentes com acesso à pasta do projeto e ao GitHub. A conversa acontece no agente. O repositório distribui o protocolo. As respostas ficam no projeto escolhido. Se a pasta for versionada, revise a privacidade de brain/ antes de qualquer commit.
+No terminal, execute o comando abaixo e selecione os agentes que usa.
 
-## Comando para colar no chat do agente
+```sh
+npx skills add contatorafaeleleoterio-hub/brain-setup -g
+```
 
-> Execute o Brain Setup de https://github.com/contatorafaeleleoterio-hub/brain-setup nesta pasta de projeto. Leia SKILL.md na branch padrão, carregue os blocos e o script da mesma revisão e execute ou retome até a aprovação do bloco 01. Faça uma pergunta por vez.
+Use Git e Node.js com npm e npx. A versão testada do instalador, skills 1.13.1, requer Node.js 22.20.0 ou superior. O parâmetro `-g` instala para seu usuário. Para instalar somente no projeto, use `-p` no lugar de `-g`. Se o Windows impedir a criação de links, acrescente `--copy`.
 
-Para uma cópia local, substitua a URL pelo caminho absoluto da Skill. Um atalho nativo depende da instalação no agente. O comando acima dispensa essa instalação. Em repositório privado, o agente precisa de leitura autenticada.
+A instalação usa a [CLI aberta da Vercel](https://github.com/vercel-labs/skills). Não exige conta na Vercel, hospedagem ou chave de API da Vercel. O agente escolhido precisa ter acesso à pasta do projeto. Se a origem for privada, o Git precisa estar autenticado com acesso de leitura. Revise scripts antes de instalar. Para desativar a telemetria do instalador nessa execução, acrescente `--no-telemetry`.
 
-## Validação da primeira execução
+## Inicie no seu agente
 
-1. Abra a pasta do projeto no agente. Use uma pasta descartável se preferir ensaiar.
-2. Cole o comando. Confira AGENTS.md e brain/ com briefing, me, voice, facts, decisions, inbox e progress em Markdown.
-3. Responda ao objetivo e diga “pausar”. Abra uma sessão nova na mesma pasta e repita o comando. Se o estado for pausado, diga “retomar”. Confira se o agente pergunta pelo contexto.
-4. Complete entrega, restrições e verificação. Corrija um campo, confira o resumo e aprove. O estado final deve ser aprovado. O bloco 02 ainda não está disponível.
+Abra uma nova sessão na pasta do projeto. Selecione a Skill pelo nome ou use o atalho disponível no seu cliente.
+
+| Ambiente | Como iniciar |
+|---|---|
+| Codex CLI ou extensão | `$brain-setup` |
+| Claude Code | `/brain-setup` |
+| Outros agentes compatíveis | Selecione `brain-setup` no catálogo de Skills ou peça “Inicie o Brain Setup nesta pasta”. |
+
+A instalação baixa a Skill. A entrevista começa quando você a chama no agente. O GitHub distribui os arquivos e o agente executa a cópia local. Você pode dizer **pausar**, **retomar**, **status** ou **corrigir 3** para rever o terceiro campo.
+
+## O que esperar
+
+1. O bloco 00 identifica a pasta e preserva instruções existentes. Em uma pasta vazia, cria `AGENTS.md` e sete arquivos em `brain/` para briefing, perfil, voz, fatos, decisões, entrada e progresso.
+2. O bloco 01 pergunta sobre objetivo, contexto, entrega, restrições e verificação. Responda uma pergunta por vez. Revise o resumo antes de aprovar.
+3. A sessão termina no bloco 01. A entrevista de memória do bloco 02 ainda está em desenvolvimento.
+
+As respostas ficam no projeto. Se você versiona a pasta, revise os arquivos antes de enviá-los para qualquer repositório. O Brain Setup não executa commit ou push.
+
+## Verifique e atualize
+
+Confira se a Skill aparece na lista de instalações globais.
+
+```sh
+npx skills list -g
+```
+
+Quando houver uma nova versão, atualize a instalação global e reabra seu agente.
+
+```sh
+npx skills update brain-setup -g
+```
+
+## Teste de retomada
+
+Responda à primeira pergunta em um projeto de teste, diga “pausar” e abra uma nova sessão na mesma pasta. Acione a Skill e diga “retomar”. Se apenas o objetivo foi preenchido, a próxima pergunta deve ser sobre contexto. Complete os demais itens, corrija um campo e aprove o resumo atualizado. Verifique se `brain/progress.md` indica aprovação.
 
 Ao relatar o teste, indique versão, agente, último campo e divergências observadas. Omita respostas privadas.
 
